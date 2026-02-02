@@ -1,0 +1,42 @@
+﻿@model projeson.Models.ViewModels.UserMainViewModel
+
+@{
+    ViewBag.Title = "Kullanıcı Ana Sayfa";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+
+<div class="container py-4">
+    
+    <!-- Barınaklar ve İçindeki Hayvanlar -->
+    @foreach (var shelter in Model.Shelters)
+    {
+        var carouselId = $"carouselShelter{shelter.Id}";
+        <div class="mb-5">
+            <h4>Barınak No:@shelter.Id  Ziyaret Saatleri: @shelter.VisitT.ToString(@"hh\:mm")-@shelter.VisitEndT.ToString(@"hh\:mm")</h4>
+
+            <div id="@carouselId" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+                <div class="carousel-inner">
+                    @for (int i = 0; i < shelter.Animals.Count(); i++)
+                    {
+                        var animal = shelter.Animals.ElementAt(i);
+                        var activeClass = i == 0 ? "active" : "";
+                        <div class="carousel-item @activeClass">
+                            <div class="row align-items-center">
+                                <div class="col-md-5">
+                                    <img src="@animal.PhotoBase64" class="d-block w-100 rounded" alt="@animal.Species" style="max-height:300px; object-fit:cover;" />
+                                </div>
+                                <div class="col-md-7">
+                                    <h5>@animal.Species (@animal.Number)</h5>
+                                    <p>@animal.Description</p>
+                                    <a href="/Reservation/index?uid=@Model.UserId&sid=@shelter.Id" class="btn btn-outline-secondary">Rezervasyon yap</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                
+            </div>
+        </div>
+    }
+</div>

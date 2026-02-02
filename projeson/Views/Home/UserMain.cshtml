@@ -1,0 +1,189 @@
+﻿@model projeson.Models.ViewModels.UserMainViewModel
+
+@{
+    ViewBag.Title = "Kullanıcı Ana Sayfa";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+
+<!-- Swiper CSS -->
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+<style>
+    /* Parent slider (shelter) full width */
+    .shelter-swiper {
+        width: 100%;
+        padding: 20px 0;
+    }
+
+        .shelter-swiper .swiper-slide {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 400px; /* Sabit yükseklik */
+        }
+
+    /* Shelter kart stili */
+    .shelter-card {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        width: 90%;
+        max-width: 900px;
+        overflow: hidden;
+    }
+
+    .shelter-header {
+        background: linear-gradient(135deg, #FF6F91, #FFABAB);
+        color: #fff;
+        padding: 15px;
+        text-align: center;
+        font-weight: 600;
+    }
+
+    /* Child slider (animal) full width inside card */
+    .animal-swiper {
+        width: 100%;
+    }
+
+        .animal-swiper .swiper-slide {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 400px; /* Sabit yükseklik */
+        }
+
+    .animal-slide img {
+        width: 100%;
+        height: 350px; /* Yükseliği artırıldı */
+        object-fit: cover;
+        border-bottom: 1px solid #eee;
+    }
+
+    .animal-info {
+        padding: 10px;
+        text-align: center;
+    }
+
+        .animal-info h6 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .animal-info p {
+            margin: 5px 0 0;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+    /* Swiper navigasyon ikonları */
+    .swiper-button-prev,
+    .swiper-button-next {
+        color: #000;
+    }
+
+    .swiper-pagination-bullet {
+        background: #000;
+        opacity: 0.6;
+    }
+
+    .swiper-pagination-bullet-active {
+        opacity: 1;
+    }
+</style>
+
+<div class="container py-4">
+    <!-- Shelter (Parent) Slider -->
+    <div class="swiper-container shelter-swiper">
+        <div class="swiper-wrapper">
+            @foreach (var shelter in Model.Shelters)
+            {
+                <div class="swiper-slide">
+                    <div class="shelter-card">
+                        <div class="shelter-header">
+                            Barınak No: @shelter.Id
+                            <br />
+                            <small class="text-light">
+                                Ziyaret Saatleri: @shelter.VisitT.ToString(@"hh\:mm") -
+                                @shelter.VisitEndT.ToString(@"hh\:mm")
+                            </small>
+                        </div>
+                        <!-- Animal (Child) Slider -->
+                        <div class="swiper-container animal-swiper">
+                            <div class="swiper-wrapper">
+                                @if (shelter.Animals != null && shelter.Animals.Any())
+                                {
+                                    foreach (var animal in shelter.Animals)
+                                    {
+                                        <div class="swiper-slide animal-slide">
+                                            <img src="@animal.PhotoBase64"
+                                                 alt="@animal.Species" />
+                                            <div class="animal-info">
+                                                <h6>@animal.Species (@animal.Number)</h6>
+                                                <p>@animal.Description</p>
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                                else
+                                {
+                                    <div class="swiper-slide animal-slide">
+                                        <div class="animal-info">
+                                            <p>Bu barınakta henüz hayvan bulunmuyor.</p>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                            <!-- Child slider pagination & navigation -->
+                            <div class="swiper-pagination"></div>
+                            <div class="swiper-button-prev"></div>
+                            <div class="swiper-button-next"></div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <!-- Parent slider pagination & navigation -->
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+    </div>
+</div>
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Parent (Shelter) Swiper
+        var shelterSwiper = new Swiper(".shelter-swiper", {
+            loop: true,
+            slidesPerView: 1,
+            spaceBetween: 30,
+            pagination: {
+                el: ".shelter-swiper > .swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                prevEl: ".shelter-swiper > .swiper-button-prev",
+                nextEl: ".shelter-swiper > .swiper-button-next",
+            },
+        });
+
+        // Child (Animal) Swipers
+        document.querySelectorAll(".animal-swiper").forEach(function (container) {
+            new Swiper(container, {
+                loop: true,
+                slidesPerView: 1,
+                spaceBetween: 10,
+                pagination: {
+                    el: container.querySelector(".swiper-pagination"),
+                    clickable: true,
+                },
+                navigation: {
+                    prevEl: container.querySelector(".swiper-button-prev"),
+                    nextEl: container.querySelector(".swiper-button-next"),
+                },
+            });
+        });
+    });
+</script>

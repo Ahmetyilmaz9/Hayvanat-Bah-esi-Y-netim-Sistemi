@@ -1,0 +1,249 @@
+﻿@model Tuple<IEnumerable<projeson.Models.Caretaker>, projeson.Models.Caretaker>
+@using System.Web.Mvc.Html
+@using System.Linq
+@{
+    ViewBag.Title = "Bakıcı Yönetimi";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var list = Model.Item1;
+    var edit = Model.Item2;
+    bool isEdit = edit.CaretakerId > 0;
+}
+<head>
+    <style>
+        /* Body styles for Admin Layout */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif; /* Consistent font family */
+            background-color: #f9f9f9; /* Soft and light background */
+            color: #333; /* Default text color */
+        }
+
+        .main-content {
+            padding: 30px; /* Padding for the main content */
+            background: rgba(255, 255, 255, 0.9); /* Light translucent background */
+            border-radius: 20px; /* Rounded corners for content area */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+            margin: 20px 0; /* Vertical spacing */
+        }
+
+        h2 {
+            font-size: 2rem; /* Main heading size */
+            color: #FF6F91; /* Theme color */
+            margin-bottom: 20px; /* Margin below heading */
+        }
+
+        /* Validation message styles */
+        .text-danger {
+            color: #dc3545; /* Color for error messages */
+            font-size: 0.9rem; /* Smaller font for error messages */
+            margin-top: 5px; /* Margin above error messages */
+        }
+
+        /* Form group styles */
+        .form-group {
+            margin-bottom: 20px; /* Space between form groups */
+        }
+
+        label {
+            display: block; /* Block display for labels */
+            font-weight: 600; /* Bold weight for labels */
+            margin-bottom: 5px; /* Space below labels */
+        }
+
+        .form-control {
+            width: 100%; /* Make inputs full width */
+            padding: 10px; /* Padding for inputs */
+            border: 2px solid #FF6F91; /* Border color matching the theme */
+            border-radius: 10px; /* Rounded corners for inputs */
+            transition: border-color 0.3s; /* Smooth transition for border color */
+        }
+
+            .form-control:focus {
+                border-color: #FFABAB; /* Change border color on focus */
+                outline: none; /* Remove outline */
+            }
+
+        button.btn {
+            padding: 10px 20px; /* Padding for buttons */
+            border: none; /* Remove borders */
+            border-radius: 10px; /* Rounded corners for buttons */
+            font-size: 1rem; /* Font size for button text */
+            font-weight: 600; /* Bold button text */
+            cursor: pointer; /* Pointer cursor on hover */
+            transition: transform 0.2s ease, background-color 0.3s ease; /* Transition effects */
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FF6F91, #FFABAB); /* Gradient for primary buttons */
+            color: white; /* White text on buttons */
+        }
+
+            .btn-primary:hover {
+                transform: scale(1.05); /* Scale effect on hover */
+                background: #FF4B2B; /* Darker shade on hover */
+            }
+
+        .btn-info {
+            background-color: #17a2b8; /* Info button color */
+            color: white; /* White text for info button */
+        }
+
+            .btn-info:hover {
+                background-color: #138496; /* Darken on hover */
+            }
+
+        .btn-danger {
+            background-color: #dc3545; /* Danger button color */
+            color: white; /* White text for danger button */
+        }
+
+            .btn-danger:hover {
+                background-color: #c82333; /* Darken on hover */
+            }
+
+        /* Table styles */
+        .table {
+            width: 100%; /* Full width for the table */
+            margin: 20px 0; /* Margins above and below the table */
+            border-collapse: collapse; /* Collapse borders */
+            background-color: #fff; /* White background for the table */
+            border-radius: 10px; /* Rounded corners for the table */
+            overflow: hidden; /* Ensure rounded corners are visible */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+        }
+
+            .table th, .table td {
+                padding: 12px; /* Padding for table cells */
+                text-align: left; /* Align text to the left */
+                border-bottom: 1px solid #ddd; /* Bottom border for table rows */
+            }
+
+            .table th {
+                background-color: #FF6F91; /* Header background color */
+                color: white; /* Header text color */
+            }
+
+        .table-striped tbody tr:nth-of-type(even) {
+            background-color: #f9f9f9; /* Alternating row colors */
+        }
+
+        /* Responsive adjustments */
+
+    </style>
+</head>
+
+
+@Html.ValidationSummary(true, "Lütfen hataları düzeltin.", new { @class = "text-danger" })
+
+@using (Html.BeginForm("Save", "Caretaker", FormMethod.Post))
+{
+    
+    @Html.HiddenFor(m => m.Item2.CaretakerId)
+    <h2>@(isEdit ? "Bakıcıyı Düzenle" : "Yeni Bakıcı Ekle")</h2>
+
+    @Html.ValidationSummary(true, "Lütfen hataları düzeltin.", new { @class = "text-danger" })
+
+    using (Html.BeginForm("Save", "Caretaker", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.Item2.CaretakerId)
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Item2.Name)
+            @Html.TextBoxFor(m => m.Item2.Name, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Item2.Name, "", new { @class = "text-danger" })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Item2.Surname)
+            @Html.TextBoxFor(m => m.Item2.Surname, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Item2.Surname, "", new { @class = "text-danger" })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Item2.Sex)
+            @Html.DropDownListFor(m => m.Item2.Sex, (SelectList)ViewBag.SexList, "--Seçiniz--", new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Item2.Sex, "", new { @class = "text-danger" })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Item2.Age)
+            @Html.TextBoxFor(m => m.Item2.Age, new { type = "number", min = "18", @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Item2.Age, "", new { @class = "text-danger" })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Item2.TelNumber)
+            @Html.TextBoxFor(m => m.Item2.TelNumber, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Item2.TelNumber, "", new { @class = "text-danger" })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Item2.Address)
+            @Html.TextBoxFor(m => m.Item2.Address, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Item2.Address, "", new { @class = "text-danger" })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Item2.Species, "Uzmanlık Türü")
+            @Html.TextBoxFor(m => m.Item2.Species, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Item2.Species, "", new { @class = "text-danger" })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Item2.ShelterId, "Barınak")
+            @Html.DropDownListFor(m => m.Item2.ShelterId, (SelectList)ViewBag.ShelterList, "--Seçiniz--", new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Item2.ShelterId, "", new { @class = "text-danger" })
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Item2.AnimalCount, "Bakılan Hayvan Sayısı")
+            @Html.TextBoxFor(m => m.Item2.AnimalCount, new { @class = "form-control", @readonly = "readonly" })
+            @Html.ValidationMessageFor(m => m.Item2.AnimalCount, "", new { @class = "text-danger" })
+        </div>
+
+        <button type="submit" class="btn btn-primary">@(isEdit ? "Güncelle" : "Kaydet")</button>
+    }
+}
+
+<hr />
+<h2>Mevcut Bakıcılar</h2>
+
+@foreach (var speciesGroup in list.GroupBy(c => c.Species))
+{
+    <h3>@speciesGroup.Key</h3> <!-- Hayvan türü başlığı -->
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Ad</th>
+                <th>Soyad</th>
+                <th>Cinsiyet</th>
+                <th>Yaş</th>
+                <th>Tel</th>
+                <th>Adres</th>
+                <th>Barınak</th>
+                <th>Hayvan Sayısı</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in speciesGroup)
+            {
+                <tr>
+                    <td>@c.CaretakerId</td>
+                    <td>@c.Name</td>
+                    <td>@c.Surname</td>
+                    <td>@(c.Sex == "M" ? "Erkek" : "Kadın")</td>
+                    <td>@c.Age</td>
+                    <td>@c.TelNumber</td>
+                    <td>@c.Address</td>
+                    <td>@(c.Shelter != null ? c.Shelter.Id.ToString() : "—")</td>
+                    <td>@c.AnimalCount</td>
+                    <td>
+                        @Html.ActionLink("Düzenle", "Index", "Caretaker", new { id = c.CaretakerId }, new { @class = "btn btn-info btn-sm" })
+                        @using (Html.BeginForm("Delete", "Caretaker", FormMethod.Post, new { onsubmit = "return confirm('Silmek istediğinize emin misiniz?');" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            @Html.Hidden("id", c.CaretakerId)
+                            <button type="submit" class="btn btn-danger btn-sm">Sil</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

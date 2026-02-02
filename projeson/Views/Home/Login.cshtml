@@ -1,0 +1,191 @@
+﻿@model projeson.Models.ViewModels.LoginViewModel
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #A8E6CF, #FECEAB); /* Zoo-inspired background */
+        }
+
+        section {
+            position: relative;
+            max-width: 450px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            backdrop-filter: blur(10px); /* Slightly blurred background for a fresh look */
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #FF6F91; /* Playful color */
+            margin-bottom: 1rem;
+        }
+
+        .inputbox {
+            position: relative;
+            margin: 20px 0;
+            width: 100%;
+        }
+
+            .inputbox input {
+                width: 100%;
+                padding: 15px 45px 15px 15px;
+                border: 2px solid #FF6F91; /* Match the color with the title */
+                border-radius: 30px;
+                outline: none;
+                font-size: 1rem;
+                color: #333;
+                transition: border-color 0.3s ease;
+            }
+
+            .inputbox ion-icon {
+                position: absolute;
+                right: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #FF6F91; /* Same playful color */
+                font-size: 1.5rem;
+            }
+
+            .inputbox input:focus {
+                border-color: #FFABAB; /* Adjust border color on focus */
+            }
+
+            .inputbox label {
+                display: none;
+            }
+
+        .forget {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            margin: 15px 0;
+        }
+
+            .forget input[type="checkbox"] {
+                margin-right: 5px;
+                accent-color: #FF6F91;
+            }
+
+            .forget a {
+                color: #FF6F91; /* Link color matches theme */
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+                .forget a:hover {
+                    text-decoration: underline;
+                }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #FF6F91, #FFABAB); /* Soft gradient button */
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+            button:hover {
+                transform: scale(1.05);
+                background: #FF4B2B; /* Brighten the button on hover */
+            }
+
+        .register {
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+            .register a {
+                color: #FF6F91; /* Theme color for register link */
+                font-weight: 600;
+                text-decoration: none;
+            }
+
+                .register a:hover {
+                    text-decoration: underline;
+                }
+
+        /* Responsive adjustments */
+
+    </style>
+</head>
+<body>
+    <section>
+        <h1 class="page-title">Giriş Yap</h1>
+
+        @* ModelState hatalarını özet olarak göster *@
+        @Html.ValidationSummary(true, "", new { @class = "text-danger", style = "margin-bottom:1rem;" })
+
+        @using (Html.BeginForm("Login", "Home", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="inputbox">
+                <ion-icon name="mail-outline"></ion-icon>
+                @Html.TextBoxFor(m => m.Email, new
+                {
+                    @class = "form-control",
+                    placeholder = "Email",
+                    type = "email",
+                    required = "required"
+                })
+                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger", style = "position:absolute; top:100%; left:0;" })
+            </div>
+
+            <div class="inputbox">
+                <ion-icon name="lock-closed-outline"></ion-icon>
+                @Html.PasswordFor(m => m.Password, new
+                {
+                    @class = "form-control",
+                    placeholder = "Parola",
+                    required = "required"
+                })
+                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger", style = "position:absolute; top:100%; left:0;" })
+            </div>
+
+            <div class="forget">
+                <label>
+                    <input type="checkbox" name="remember" />
+                    Beni Hatırla
+                </label>
+                <a href="#">Parolamı Unuttum?</a>
+            </div>
+
+            <button type="submit">Giriş Yap</button>
+        }
+
+        <div class="register">
+            <p>Hesabın yok mu? <a href="@Url.Action("Register", "Home")">Kayıt Ol</a></p>
+        </div>
+    </section>
+
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+</html>

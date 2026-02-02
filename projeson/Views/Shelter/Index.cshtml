@@ -1,0 +1,186 @@
+﻿@model Tuple<IEnumerable<projeson.Models.Shelter>, projeson.Models.Shelter>
+@using System.Web.Mvc.Html
+@{
+    ViewBag.Title = "Shelter Management";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var list = Model.Item1;
+    var edit = Model.Item2;
+    bool isEdit = edit.Id > 0;
+}
+<head>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        .main-content {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin: 20px 0;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #FF6F91;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #FF6F91;
+            border-radius: 10px;
+            transition: border-color 0.3s;
+        }
+
+            .form-control:focus {
+                border-color: #FFABAB;
+                outline: none;
+            }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FF6F91, #FFABAB);
+            color: white;
+        }
+
+            .btn-primary:hover {
+                transform: scale(1.05);
+                background: #FF4B2B;
+            }
+
+        .btn-info {
+            background-color: #17a2b8;
+            color: white;
+        }
+
+            .btn-info:hover {
+                background-color: #138496;
+            }
+
+        .btn-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+
+            .btn-danger:hover {
+                background-color: #c82333;
+            }
+
+        .table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+            .table th, .table td {
+                padding: 12px;
+                text-align: left;
+                border-bottom: 1px solid #ddd;
+            }
+
+            .table th {
+                background-color: #FF6F91;
+                color: white;
+            }
+
+        .table-striped tbody tr:nth-of-type(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<div class="main-content">
+    <h2>@(isEdit ? "Edit Shelter" : "Add New Shelter")</h2>
+    @using (Html.BeginForm("Save", "Shelter", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Item2.Id" value="@edit.Id" />
+
+        <div class="form-group">
+            <label>Species</label>
+            <input type="text" name="Item2.Species" value="@edit.Species" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label>Visit Start</label>
+            <input type="time" name="Item2.VisitT" value="@edit.VisitT.ToString(@"hh\:mm")" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label>Visit End</label>
+            <input type="time" name="Item2.VisitEndT" value="@edit.VisitEndT.ToString(@"hh\:mm")" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label>Capacity</label>
+            <input type="number" name="Item2.Capacity" min="0" value="@edit.Capacity" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary">@(isEdit ? "Save Changes" : "Add Shelter")</button>
+    }
+
+    <hr />
+
+    <h2>Existing Shelters</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Species</th>
+                <th>Visit Start</th>
+                <th>Visit End</th>
+                <th>Capacity</th>
+                <th>Current Count</th>
+                <th>Caretakers</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var shelter in list)
+            {
+                <tr>
+                    <td>@shelter.Id</td>
+                    <td>@shelter.Species</td>
+                    <td>@shelter.VisitT.ToString(@"hh\:mm")</td>
+                    <td>@shelter.VisitEndT.ToString(@"hh\:mm")</td>
+                    <td>@shelter.Capacity</td>
+                    <td>@shelter.Number</td>
+                    <td>@(shelter.Caretaker.Any() ? string.Join(", ", shelter.Caretaker.Select(c => c.Name + " " + c.Surname)) : "—")</td>
+                    <td>
+                        @Html.ActionLink("Edit", "Index", new { id = shelter.Id }, new { @class = "btn btn-info btn-sm" })
+                        @using (Html.BeginForm("Delete", "Shelter", FormMethod.Post, new { onsubmit = "return confirm('Are you sure?');" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@shelter.Id" />
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,53 @@
+﻿@model IEnumerable<projeson.Models.ViewModels.ReservationListViewModel>
+@{
+    Layout = null;
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<h2>Tüm Rezervasyonlar</h2>
+<h3>Toplam Ziyaretçi Sayısı: @ViewBag.TotalVisitorCount</h3>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Rezervasyon ID</th>
+            <th>Kullanıcı ID</th>
+            <th>Kullanıcı Adı</th>
+            <th>Ziyaret Başlangıcı</th>
+            <th>Ziyaret Bitişi</th>
+            <th>Oluşturulma Tarihi</th>
+            <th>Barınak ID</th>
+            <th>Barınak Adı</th>
+            <th>Kişi Sayısı</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.UserId</td>
+                <td>@item.UserFullName</td>
+                <td>@item.VisitStart.ToString(@"hh\:mm")</td>
+                <td>@item.VisitEnd.ToString(@"hh\:mm")</td>
+                <td>@item.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@item.ShelterId</td>
+                <td>@item.ShelterName</td>
+                <td>@item.VisitorCount</td>
+                <td>
+                    @using (Html.BeginForm("DeleteReservation", "Home", FormMethod.Post))
+                    {
+                        @Html.Hidden("id", item.Id)
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Silmek istediğinize emin misiniz?');">
+                            Sil
+                        </button>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<h3>Toplam Ziyaretçi Sayısı: @ViewBag.TotalVisitorCount</h3>

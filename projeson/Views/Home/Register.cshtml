@@ -1,0 +1,235 @@
+﻿@model projeson.Models.ViewModels.RegisterViewModel
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kayıt Ol</title>
+    <style>
+        /* Global CSS reset and styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif; /* Modern font */
+        }
+
+        /* Body background and layout */
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #A8E6CF, #FECEAB); /* Bright zoo-themed background */
+        }
+
+        /* Section for the registration form */
+        section {
+            position: relative;
+            max-width: 450px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.9); /* Slightly transparent white background */
+            border-radius: 20px; /* Soft rounded corners */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /* Light shadow for depth */
+            padding: 2rem 1.5rem; /* Padding for spacing */
+            text-align: center; /* Centered text */
+            backdrop-filter: blur(10px); /* Slight blur effect for a modern look */
+        }
+
+        /* Main heading style */
+        h1 {
+            font-size: 2.5rem; /* Font size for the heading */
+            color: #FF6F91; /* Headline color matching the theme */
+            margin-bottom: 1rem; /* Space below */
+        }
+
+        /* Styling for input boxes */
+        .inputbox {
+            position: relative;
+            margin: 20px 0; /* Space between input fields */
+            width: 100%;
+        }
+
+            /* Main input field styling */
+            .inputbox input {
+                width: 100%; /* Full width input */
+                padding: 15px 45px 15px 15px; /* Padding for inputs */
+                border: 2px solid #FF6F91; /* Border color matching theme */
+                border-radius: 30px; /* Rounded input edges */
+                outline: none; /* Remove default outline */
+                font-size: 1rem; /* Font size for inputs */
+                color: #333; /* Dark color for input text */
+                transition: border-color 0.3s ease; /* Smooth border color change */
+            }
+
+            /* Icon styling inside input fields */
+            .inputbox ion-icon {
+                position: absolute; /* Position for the icons */
+                right: 15px; /* Right spacing */
+                top: 50%; /* Center vertically */
+                transform: translateY(-50%); /* Vertically align icon */
+                color: #FF6F91; /* Icon color */
+                font-size: 1.5rem; /* Icon size */
+            }
+
+            /* Change border color on focus */
+            .inputbox input:focus {
+                border-color: #FFABAB; /* Border on focus */
+            }
+
+        /* Button styles for submission */
+        button {
+            width: 100%; /* Full width button */
+            padding: 15px; /* Button padding */
+            border: none; /* No border */
+            border-radius: 30px; /* Rounded button edges */
+            background: linear-gradient(135deg, #FF6F91, #FFABAB); /* Button color gradient */
+            color: white; /* Button text color */
+            font-size: 1rem; /* Button font size */
+            font-weight: 600; /* Button text weight */
+            cursor: pointer; /* Pointer on hover */
+            transition: transform 0.2s ease, background-color 0.3s ease; /* Smooth scaling on hover */
+            margin-top: 10px; /* Spacing above */
+        }
+
+            /* Button hover effect */
+            button:hover {
+                transform: scale(1.05); /* Slightly enlarge button on hover */
+                background: #FF4B2B; /* Brighten the button on hover */
+            }
+
+        /* Styling for the login link */
+        .login-link {
+            margin-top: 20px; /* Space above */
+            font-size: 0.9rem; /* Font size for the link */
+        }
+
+            /* Link styles */
+            .login-link a {
+                color: #FF6F91; /* Link color */
+                font-weight: 600; /* Link text weight */
+                text-decoration: none; /* No underline */
+            }
+
+                /* Link hover effect */
+                .login-link a:hover {
+                    text-decoration: underline; /* Underline on hover */
+                }
+
+        /* Responsive design for mobile */
+
+
+
+
+
+    </style>
+</head>
+
+<body>
+    <section>
+        <h1>Kayıt Ol</h1>
+
+        @* Genel validation özetini göster *@
+        @Html.ValidationSummary(true, "", new { @class = "validation-error", style = "margin-bottom:10px;" })
+
+        @using (Html.BeginForm("Register", "Home", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="inputbox">
+                <ion-icon name="person-outline"></ion-icon>
+                @Html.TextBoxFor(m => m.Name, new
+                {
+                    @class = "form-control",
+                    placeholder = "Ad",
+                    maxlength = "50",
+                    required = "required"
+                })
+                @Html.ValidationMessageFor(m => m.Name, "", new { @class = "validation-error" })
+            </div>
+
+            <div class="inputbox">
+                <ion-icon name="person-outline"></ion-icon>
+                @Html.TextBoxFor(m => m.Surname, new
+                {
+                    @class = "form-control",
+                    placeholder = "Soyad",
+                    maxlength = "50",
+                    required = "required"
+                })
+                @Html.ValidationMessageFor(m => m.Surname, "", new { @class = "validation-error" })
+            </div>
+
+            <div class="inputbox">
+                <ion-icon name="mail-outline"></ion-icon>
+                @Html.TextBoxFor(m => m.Email, new
+                {
+                    @class = "form-control",
+                    placeholder = "Email",
+                    type = "email",
+                    maxlength = "100",
+                    required = "required"
+                })
+                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "validation-error" })
+            </div>
+
+            <div class="inputbox">
+                <ion-icon class="toggle-password" data-target="password" name="eye-off-outline"></ion-icon>
+                @Html.PasswordFor(m => m.Password, new
+                {
+                    @class = "form-control",
+                    placeholder = "Parola",
+                    required = "required",
+                    minlength = "6"
+                })
+                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "validation-error" })
+            </div>
+
+            <div class="inputbox">
+                <ion-icon class="toggle-password" data-target="confirmPassword" name="eye-off-outline"></ion-icon>
+                @Html.PasswordFor(m => m.ConfirmPassword, new
+                {
+                    @class = "form-control",
+                    placeholder = "Parola Tekrar",
+                    required = "required",
+                    minlength = "6"
+                })
+                @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "validation-error" })
+            </div>
+
+            <div class="inputbox">
+                <label for="ProfileImage">Profil Resmi</label>
+                <input type="file" name="ProfileImage" id="ProfileImage" accept="image/*" />
+                @Html.ValidationMessageFor(m => m.ProfileImage, "", new { @class = "validation-error" })
+            </div>
+
+            <button type="submit">Kayıt Ol</button>
+        }
+
+        <div class="login-link">
+            <p>Zaten hesabın var mı? <a href="@Url.Action("Login", "Home")">Giriş Yap</a></p>
+        </div>
+    </section>
+
+    <!-- Ionicons for icons -->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <script>
+        document.querySelectorAll('.toggle-password').forEach(icon => {
+            icon.addEventListener('click', () => {
+                const targetId = icon.getAttribute('data-target');
+                const input = document.getElementById(targetId);
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.name = 'eye-outline';
+                } else {
+                    input.type = 'password';
+                    icon.name = 'eye-off-outline';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

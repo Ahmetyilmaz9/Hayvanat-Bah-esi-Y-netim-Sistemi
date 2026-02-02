@@ -1,0 +1,85 @@
+﻿@model projeson.Models.User
+
+@{
+    ViewBag.Title = "Hesabım";
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+
+<h2>Hesabım</h2>
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-success">
+        @ViewBag.Message
+    </div>
+}
+
+@using (Html.BeginForm("Index", "Account", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    @Html.HiddenFor(m => m.Id)
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.UserName)
+        @Html.TextBoxFor(m => m.UserName, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.UserName)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Surname)
+        @Html.TextBoxFor(m => m.Surname, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Surname)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Email)
+        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email" })
+        @Html.ValidationMessageFor(m => m.Email)
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Mevcut Şifreniz (eğer değiştirmek istiyorsanız)")
+        <input type="password" name="OldPassword" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Password, "Yeni Şifre")
+        @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Password)
+        <small class="text-muted">Yeni şifre girmediyseniz, bu alanı boş bırakın.</small>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.Status)
+        @Html.DropDownListFor(m => m.Status, new SelectList(
+            new[] {
+                new { Value = "0", Text = "Pasif" }
+            }, "Value", "Text", Model.Status), "Durum Seçiniz", new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Status)
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Profil Resmi")
+        <br />
+        @if (Model.ProfileImage != null && Model.ProfileImage.Length > 0)
+        {
+            // Profil resmini base64 olarak sayfada gösterelim:
+            var base64 = Convert.ToBase64String(Model.ProfileImage);
+            var imgSrc = String.Format("data:image/png;base64,{0}", base64);
+            <img src="@imgSrc" style="max-width:150px; max-height:150px; margin-bottom:10px;" />
+            <br />
+        }
+        <input type="file" name="profileImageUpload" accept="image/*" class="form-control" />
+        <small class="text-muted">Yeni bir resim seçmezseniz, mevcut resim korunur.</small>
+    </div>
+
+    <hr />
+
+    <div class="form-group">
+        <button type="submit" name="submitButton" value="Save" class="btn btn-success">Kaydet</button>
+        <button type="submit" name="submitButton" value="Delete" class="btn btn-danger"
+                onclick="return confirm('Hesabınızı silmek istediğinize emin misiniz? Bu işlem geri alınamaz.');">
+            Hesabımı Sil
+        </button>
+    </div>
+}

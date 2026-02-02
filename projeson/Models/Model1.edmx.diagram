@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="410c42a1ede547739d64856b02210e94" Name="Diagram1" ZoomLevel="92">
+        <EntityTypeShape EntityType="proje2Model.Animals" Width="1.5" PointX="3" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="proje2Model.Caretaker" Width="1.5" PointX="3.5" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="proje2Model.Reservation" Width="1.5" PointX="6" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="proje2Model.Shelter" Width="1.5" PointX="0.75" PointY="6.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="proje2Model.User" Width="1.5" PointX="5.25" PointY="3.625" IsExpanded="true" />
+        <AssociationConnector Association="proje2Model.FK_Animals_Shelter" ManuallyRouted="false" />
+        <AssociationConnector Association="proje2Model.FK_Caretaker_Shelter" ManuallyRouted="false" />
+        <AssociationConnector Association="proje2Model.FK_Reservation_Shelter" ManuallyRouted="false" />
+        <AssociationConnector Association="proje2Model.FK_Reservation_User" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
